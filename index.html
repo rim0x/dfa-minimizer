@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFA Minimizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DFA Minimizer</h1>
+      <p class="intro">Enter a deterministic finite automaton. The minimization will be shown step by step.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. States and alphabet</h2>
+      <p class="hint">Separate items with commas.</p>
+
+      <label for="states">States</label>
+      <input id="states" type="text" placeholder="q0, q1, q2" autocomplete="off">
+
+      <label for="alphabet">Alphabet</label>
+      <input id="alphabet" type="text" placeholder="0, 1" autocomplete="off">
+
+      <p id="list-message" class="message" role="status"></p>
+
+      <div class="buttons">
+        <button id="build" type="button">Build the table</button>
+        <button id="example" type="button" class="secondary">Load an example</button>
+      </div>
+    </section>
+
+    <section id="table-card" class="card" hidden>
+      <h2>2. Transitions</h2>
+      <p class="hint">For each state and symbol, choose where the arrow goes. Mark the start state and the accepting states.</p>
+
+      <div class="table-wrap">
+        <table id="table"></table>
+      </div>
+
+      <div class="buttons">
+        <button id="check" type="button">Check the DFA</button>
+      </div>
+
+      <div id="result" class="result" role="status" hidden></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
