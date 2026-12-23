@@ -44,3 +44,12 @@ npm test
 | `js/app.js` | Builds the table and shows the results |
 | `js/dfa.js` | Rules about DFAs, with no HTML |
 | `test/` | Tests for `js/dfa.js` |
+
+
+## Roadmap
+
+- [ ] Add ready-made example automata to try
+- [ ] Highlight which states merge at each step
+- [ ] Detect and remove unreachable states first
+- [ ] Export the minimized DFA as an image
+- [ ] French and Arabic versions
