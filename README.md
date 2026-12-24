@@ -1,6 +1,6 @@
 # DFA Minimizer
 
-A website that minimizes a deterministic finite automaton (DFA) and shows every step, so the method can be followed and learned, not just the answer.
+A website that will minimize a deterministic finite automaton (DFA) and show every step, so the method can be followed and learned, not just the answer. Work in progress: today it lets you enter a DFA and checks it.
 
 ## What works today
 
@@ -46,10 +46,12 @@ npm test
 | `test/` | Tests for `js/dfa.js` |
 
 
-## Roadmap
+## Next
 
-- [ ] Add ready-made example automata to try
-- [ ] Highlight which states merge at each step
-- [ ] Detect and remove unreachable states first
-- [ ] Export the minimized DFA as an image
-- [ ] French and Arabic versions
+- [ ] Remove the states that can't be reached from the start
+- [ ] Show the table of pairs of states, and mark the ones that can be told apart, step by step
+- [ ] Merge the equivalent states and show the minimal DFA
+- [ ] Draw the DFA before and after as diagrams
+- [ ] Add more example automata
+- [ ] Export the minimal DFA as an image
+- [ ] French and Arabic
