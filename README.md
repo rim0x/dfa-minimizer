@@ -2,6 +2,8 @@
 
 A website that will minimize a deterministic finite automaton (DFA) and show every step, so the method can be followed and learned, not just the answer. Work in progress: today it lets you enter a DFA and checks it.
 
+**Try it live:** https://rim0x.github.io/dfa-minimizer/
+
 ## What works today
 
 - Enter the states and the alphabet, separated by commas.
