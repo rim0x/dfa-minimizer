@@ -9,14 +9,6 @@ A website that will minimize a deterministic finite automaton (DFA) and show eve
 - Check the DFA: every missing or wrong arrow is listed in plain words.
 - Load an example of 6 states that can be reduced to 4.
 
-## Next
-
-- [ ] Draw the DFA as a diagram
-- [ ] Remove the states that can't be reached from the start
-- [ ] Show the table of pairs of states, and mark the ones that can be told apart, step by step
-- [ ] Merge the equivalent states and draw the minimal DFA
-- [ ] French and Arabic
-
 ## Run it
 
 The page uses JavaScript modules, so it needs a small local server instead of a double-click on `index.html`:
