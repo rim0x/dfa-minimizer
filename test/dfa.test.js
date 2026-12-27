@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseList, validate, EXAMPLE } from "../js/dfa.js";
+import { parseList, validate, EXAMPLES } from "../js/dfa.js";
+
+const EXAMPLE = EXAMPLES.merge;
 
 test("parseList trims, skips empty items and reports duplicates", () => {
   assert.deepEqual(parseList(" q0, q1 ,q1,, q2 "), {
@@ -10,8 +12,8 @@ test("parseList trims, skips empty items and reports duplicates", () => {
   assert.deepEqual(parseList(""), { items: [], duplicates: [] });
 });
 
-test("the example is a valid DFA", () => {
-  assert.deepEqual(validate(EXAMPLE), []);
+test("every example is a valid DFA", () => {
+  for (const example of Object.values(EXAMPLES)) assert.deepEqual(validate(example), []);
 });
 
 test("an empty DFA asks for states and an alphabet", () => {

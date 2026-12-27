@@ -3,48 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minimize a deterministic finite automaton and see every step. English, French and Arabic.">
   <title>DFA Minimizer</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>DFA Minimizer</h1>
-      <p class="intro">Enter a deterministic finite automaton. The minimization will be shown step by step.</p>
+      <div id="languages" class="languages" role="group"></div>
+      <h1 data-text="title">DFA Minimizer</h1>
+      <p class="intro" data-text="intro">Enter a deterministic finite automaton and see it minimized step by step.</p>
     </header>
 
     <section class="card">
-      <h2>1. States and alphabet</h2>
-      <p class="hint">Separate items with commas.</p>
+      <h2 data-text="listsTitle">1. States and alphabet</h2>
+      <p class="hint" data-text="listsHint">Separate items with commas.</p>
 
-      <label for="states">States</label>
-      <input id="states" type="text" placeholder="q0, q1, q2" autocomplete="off">
+      <label for="states" data-text="states">States</label>
+      <input id="states" type="text" dir="ltr" placeholder="q0, q1, q2" autocomplete="off">
 
-      <label for="alphabet">Alphabet</label>
-      <input id="alphabet" type="text" placeholder="0, 1" autocomplete="off">
+      <label for="alphabet" data-text="alphabet">Alphabet</label>
+      <input id="alphabet" type="text" dir="ltr" placeholder="0, 1" autocomplete="off">
 
       <p id="list-message" class="message" role="status"></p>
 
       <div class="buttons">
-        <button id="build" type="button">Build the table</button>
-        <button id="example" type="button" class="secondary">Load an example</button>
+        <button id="build" type="button" data-text="build">Build the table</button>
       </div>
+
+      <label for="example" data-text="example">Or load an example</label>
+      <select id="example"></select>
     </section>
 
     <section id="table-card" class="card" hidden>
-      <h2>2. Transitions</h2>
-      <p class="hint">For each state and symbol, choose where the arrow goes. Mark the start state and the accepting states.</p>
+      <h2 data-text="tableTitle">2. Transitions</h2>
+      <p class="hint" data-text="tableHint"></p>
 
       <div class="table-wrap">
-        <table id="table"></table>
+        <table id="table" dir="ltr"></table>
       </div>
 
       <div class="buttons">
-        <button id="check" type="button">Check the DFA</button>
+        <button id="minimize" type="button" data-text="minimize">Minimize</button>
       </div>
 
-      <div id="result" class="result" role="status" hidden></div>
+      <div id="problems" class="result bad" role="status" hidden></div>
     </section>
+
+    <div id="steps" hidden></div>
   </main>
 
   <script type="module" src="js/app.js"></script>
