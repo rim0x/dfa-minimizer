@@ -335,3 +335,37 @@ figcaption {
     gap: 0.5rem;
   }
 }
+
+/* The path of a word */
+
+.path-box {
+  margin-top: 1rem;
+}
+
+.path {
+  margin: 0.4rem 0 0;
+  line-height: 2.3;
+}
+
+.step {
+  white-space: nowrap;
+}
+
+.by {
+  color: var(--muted);
+  margin-inline-end: 0.35rem;
+}
+
+.stop {
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.stop.accepting {
+  border: 4px double var(--text);
+}
+
+.result + div > .hint {
+  margin-top: 1rem;
+}

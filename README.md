@@ -14,6 +14,7 @@ A website that minimizes a deterministic finite automaton (DFA) and shows every 
 - Removes the states that can't be reached from the start.
 - Fills the table of pairs round by round, and says why each pair is marked.
 - Merges the equivalent states, and gives the table of the minimal DFA.
+- Tests a word: its path is shown in both DFAs, with the answer.
 - Draws the DFA before and after. States that merge have the same colour.
 - Includes four examples, such as binary numbers divisible by 6.
 
@@ -26,7 +27,7 @@ A website that minimizes a deterministic finite automaton (DFA) and shows every 
 
 ## Next
 
-- [ ] Test a word on the DFA and follow its path
+- [ ] Show the path of a word on the diagram
 - [ ] Export the minimal DFA as an image
 
 ## Run it
@@ -58,6 +59,7 @@ They minimize 2,000 random DFAs, and check that each result accepts exactly the 
 | `js/app.js` | Reads the table and reacts to the buttons |
 | `js/dfa.js` | Rules about DFAs and the examples, with no HTML |
 | `js/minimize.js` | The minimization, with no HTML |
+| `js/word.js` | Reads a word with a DFA, with no HTML |
 | `js/steps.js` | Shows the steps |
 | `js/diagram.js` | Draws the diagrams |
 | `js/i18n.js` | Every text in three languages |

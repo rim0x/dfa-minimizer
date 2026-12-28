@@ -210,7 +210,7 @@ function solve() {
   drawProblems();
   if (problems.length > 0) return;
 
-  solved = { dfa, steps: minimize(dfa), view: { round: 0 } };
+  solved = { dfa, steps: minimize(dfa), view: { round: 0, word: "" } };
   drawSteps(stepsBox, dfa, solved.steps, t, solved.view);
   find("summary").focus();
 }

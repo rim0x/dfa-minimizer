@@ -1,6 +1,7 @@
-// Builds the cards that explain the minimization: summary, then steps 3 to 5.
+// Builds the cards that explain the minimization: summary, then steps 3 to 6.
 import { groupName, pairKey } from "./minimize.js";
 import { drawDiagram, MAX_STATES } from "./diagram.js";
+import { parseWord, followWord } from "./word.js";
 
 const COLOURS = 6;
 
@@ -209,7 +210,64 @@ function mergeCard(steps, t, show) {
   return section;
 }
 
-// "view" remembers the round on screen, so changing language keeps it.
+// One line such as: q0 —0→ q1 —1→ q2
+function pathLine(title, dfa, symbols) {
+  const { path } = followWord(dfa, symbols);
+  const box = element("div", undefined, "path-box");
+  box.append(element("strong", title));
+  const line = element("p", undefined, "path");
+  line.dir = "ltr";
+  path.forEach((state, i) => {
+    // The first state has no arrow before it.
+    const step = element("span", undefined, "step");
+    if (i > 0) step.append(element("span", `—${symbols[i - 1]}→`, "by"));
+    const accepting = dfa.accepting.includes(state);
+    step.append(element("span", state, accepting ? "stop accepting" : "stop"));
+    line.append(step, " ");
+  });
+  box.append(line);
+  return box;
+}
+
+function wordCard(dfa, steps, t, show, view) {
+  const section = card(t.wordTitle, t.wordHint);
+  const label = element("label", t.word);
+  label.htmlFor = "word";
+  const input = element("input");
+  input.id = "word";
+  input.type = "text";
+  input.dir = "ltr";
+  input.autocomplete = "off";
+  input.autocapitalize = "off";
+  input.spellcheck = false;
+  input.value = view.word;
+  const answer = element("div");
+  answer.setAttribute("role", "status");
+  const paths = element("div");
+
+  function draw() {
+    view.word = input.value;
+    const { symbols, unknown } = parseWord(input.value, dfa.alphabet);
+    paths.replaceChildren();
+    if (unknown.length > 0) {
+      answer.className = "result bad";
+      answer.textContent = t.unknownSymbols(unknown.map(show).join(", "));
+      return;
+    }
+    const { accepted } = followWord(dfa, symbols);
+    answer.className = accepted ? "result good" : "result bad";
+    answer.textContent = accepted ? t.accepted : t.rejected;
+    if (symbols.length === 0) paths.append(element("p", t.emptyWord, "hint"));
+    paths.append(pathLine(t.before, dfa, symbols), pathLine(t.after, steps.minimal, symbols));
+  }
+
+  input.addEventListener("input", draw);
+  draw();
+  section.append(label, input, answer, paths);
+  return section;
+}
+
+// "view" remembers the round and the word, so changing language keeps them.
 export function drawSteps(container, dfa, steps, t, view) {
   // Keeps names like {q1, q2} in the right order inside an Arabic sentence.
   const show = (name) => `\u2066${name}\u2069`;
@@ -218,6 +276,7 @@ export function drawSteps(container, dfa, steps, t, view) {
     reachCard(steps, t, show),
     pairsCard(steps, t, show, view),
     mergeCard(steps, t, show),
+    wordCard(dfa, steps, t, show, view),
   );
   container.hidden = false;
 }
